@@ -115,12 +115,21 @@ const avatarFiles={pavel:'avatar-pavel.jpg',marina:'avatar-marina.jpg',artem:'av
 function avatar(id){const file=avatarFiles[id];return `<div class="avatar"><img src="images/${file}" alt="${people[id].short}" onerror="this.style.display='none'"><span class="initials">${people[id].initial}</span></div>`}
 function go(page){document.querySelectorAll('.nav[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let m=document.getElementById('main');if(page==='feed')m.innerHTML=feed();if(page==='messages')m.innerHTML=messages();if(page==='people')m.innerHTML=peoplePage();if(page==='games')m.innerHTML=games();window.scrollTo(0,0)}
 function feed(){return `<div class="pagehead"><h1>Лента новостей</h1><p>Публикации пользователей и обновления друзей</p></div>
-<div class="post"><div class="posthead">${avatar('orlov')}<div><div class="who">Дмитрий Орлов</div><div class="when">18 декабря 2026 · 20:46</div></div></div><p>Сегодня был непростой день. Иногда приходится принимать решения, которые совсем не радуют. Надеюсь, дальше будет полегче.</p>
-<img class="postimage" src="images/orlov-event.jpg" alt="Дмитрий Орлов на деловом мероприятии">
-<small>Деловое мероприятие · часы на стене показывают 19:12</small><br><small>Файл: images/orlov-event.jpg</small></div><div class="postfoot"><span>♡ 8 отметок</span><span>2 комментария</span></div></div>
+
+<div class="post">
+<div class="posthead">${avatar('orlov')}<div><div class="who">Дмитрий Орлов</div><div class="when">18 декабря 2026 · 20:46</div></div></div>
+<p>Сегодня был непростой день. Иногда приходится принимать решения, которые совсем не радуют. Надеюсь, дальше будет полегче.</p>
+<img class="postimage" src="images/orlov-event.png" alt="Дмитрий Орлов на деловом мероприятии">
+<small>Деловое мероприятие · часы на стене показывают 19:12</small>
+<div class="postfoot"><span>♡ 8 отметок</span><span>2 комментария</span></div>
+</div>
+
 <div class="post"><div class="posthead">${avatar('artem')}<div><div class="who">Артём Молчанов</div><div class="when">18 декабря 2026 · 17:58</div></div></div><p>Сегодня вечерняя катка с ребятами. Надеюсь, без долгих пауз и технических проблем.</p><div class="postfoot"><span>♡ 12 отметок</span><span>4 комментария</span></div></div>
+
 <div class="post"><div class="posthead">${avatar('marina')}<div><div class="who">Марина Соколова</div><div class="when">16 декабря 2026 · 12:20</div></div></div><p>Иногда перемены пугают, но ещё страшнее — годами откладывать то, чего действительно хочешь.</p><div class="postfoot"><span>♡ 21 отметка</span><span>5 комментариев</span></div></div>
+
 <div class="post"><div class="posthead">${avatar('pavel')}<div><div class="who">Павел Соколов</div><div class="when">14 декабря 2026 · 09:10</div></div></div><p>Пора перестать верить обещаниям. Некоторые люди вспоминают об ответственности только тогда, когда уже поздно.</p><div class="postfoot"><span>♡ 3 отметки</span><span>1 комментарий</span></div></div>
+
 <div class="post"><div class="posthead">${avatar('elena')}<div><div class="who">Елена Соколова</div><div class="when">10 декабря 2026 · 18:05</div></div></div><p>Наконец-то выбралась на выходные из города. Иногда нужно просто сменить обстановку.</p><div class="postfoot"><span>♡ 15 отметок</span><span>3 комментария</span></div></div>`}
 function messages(){return `<div class="pagehead"><h1>Сообщения</h1><p>Личные переписки пользователей</p></div><div class="messageslayout"><div class="panel threadlist">${Object.keys(threads).map((k,i)=>`<button class="thread ${i===0?'active':''}" onclick="openThread('${k}',this)">${avatar(k==='orlov'?'orlov':k==='marina'?'marina':k==='artem'?'artem':k==='elena'?'elena':k==='victoria'?'victoria':k==='phone'?'pavel':'marina')}<div><strong>${threads[k].title}</strong><small>${threads[k].msgs.at(-1)[3]}</small></div></button>`).join('')}</div><div class="chatbox" id="chat"><div class="chathead">${threads.orlov.title}</div><div class="chatbody">${renderMsgs(threads.orlov)}</div></div></div>`}
 function renderMsgs(t){return t.msgs.map(x=>`<div class="bubble ${x[0]==='p'?'mine':''}"><b>${x[1]}</b><br>${x[2]}<span class="time">${x[3]}</span></div>`).join('')}
