@@ -112,7 +112,7 @@ phone:{title:'+7 903 651-24-77',msgs:[
 };
 // АВАТАРКИ: положите файлы в папку images с указанными именами.
 const avatarFiles={pavel:'avatar-pavel.jpg',marina:'avatar-marina.jpg',artem:'avatar-artem.jpg',orlov:'avatar-orlov.jpg',elena:'avatar-elena.jpg',victoria:'avatar-victoria.jpg'};
-function avatar(id){const file=avatarFiles[id];return `<div class="avatar"><img src="images/${file}" alt="${people[id].short}" onerror="this.style.display='none'"><span class="initials">${people[id].initial}</span></div>`}
+function avatar(id){const file=avatarFiles[id];return `<div class="avatar"><img src="images/${file}" alt="${people[id].short}" onerror="this.style.display='none'"></div>`}
 function go(page){document.querySelectorAll('.nav[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let m=document.getElementById('main');if(page==='feed')m.innerHTML=feed();if(page==='messages')m.innerHTML=messages();if(page==='people')m.innerHTML=peoplePage();if(page==='games')m.innerHTML=games();window.scrollTo(0,0)}
 function feed(){return `<div class="pagehead"><h1>Лента новостей</h1><p>Публикации пользователей и обновления друзей</p></div>
 
