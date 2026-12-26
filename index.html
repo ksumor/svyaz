@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Связь · социальная сеть</title>
+<style>
+:root{--blue:#2875b9;--blue2:#e8f2fb;--bg:#f1f3f5;--card:#fff;--ink:#20252b;--muted:#78818c;--line:#e1e5e9;--green:#4b9b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(calc((100vw - 1100px)/2),18px);gap:13px;position:sticky;top:0;z-index:5}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--blue);color:white;display:grid;place-items:center;font-size:19px;font-weight:800}.brand{font-weight:750;font-size:18px;color:#245b8b}.tagline{font-size:10px;color:#98a1aa;margin-left:2px}.headright{margin-left:auto;color:var(--muted);font-size:12px}
+.layout{max-width:1100px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:220px minmax(0,1fr) 230px;gap:18px}
+.panel,.post,.profilecard,.chatbox{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sidebar{padding:10px;height:max-content;position:sticky;top:78px}.nav{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:7px;color:#4b5661;font-weight:600}.nav:hover,.nav.active{background:var(--blue2);color:#205d91}.nav span{display:inline-block;width:25px;color:#5d83a4}.sectionlabel{font-size:10px;letter-spacing:1px;color:#a0a8b1;padding:13px 12px 5px;font-weight:700}
+main{min-width:0}.pagehead{margin:3px 0 15px}.pagehead h1{font-size:21px;margin:0 0 3px}.pagehead p{margin:0;color:var(--muted);font-size:12px}
+.post{padding:15px;margin-bottom:13px}.posthead{display:flex;align-items:center;gap:10px;margin-bottom:10px}.avatar{width:39px;height:39px;border-radius:50%;background:#dce8f2;color:#315d83;display:grid;place-items:center;font-weight:750;flex-shrink:0}.who{font-weight:700}.when{font-size:11px;color:#929ba4}.post p{margin:8px 0;white-space:pre-line}.postfoot{border-top:1px solid #eef0f2;margin-top:12px;padding-top:9px;color:#87919b;font-size:11px;display:flex;gap:18px}.postimage{height:160px;border-radius:7px;background:linear-gradient(135deg,#e7edf2,#d5dfe7);display:grid;place-items:center;color:#506477;font-size:12px;text-align:center;padding:20px;margin-top:10px;border:1px dashed #aebdca}.photo-placeholder{height:120px;border:1px dashed #aebdca;border-radius:8px;background:linear-gradient(135deg,#edf2f6,#dce6ed);display:grid;place-items:center;text-align:center;padding:12px;color:#62788a;font-size:12px;margin:10px 0}.photo-placeholder small{display:block;color:#81909c;margin-top:4px}.avatar-photo-slot{width:68px;height:68px;border:1px dashed #9fb3c4;border-radius:50%;background:#e8f0f6;display:grid;place-items:center;text-align:center;color:#56718a;font-size:9px;flex-shrink:0}
+.rightbox{padding:14px;margin-bottom:12px}.rightbox h3{margin:0 0 10px;font-size:13px}.person{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #f0f1f2}.person:last-child{border:0}.person .avatar{width:31px;height:31px;font-size:11px}.person small{display:block;color:var(--muted);font-size:10px}
+.search{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;margin-bottom:10px}
+.threadlist{padding:8px}.thread{display:flex;width:100%;gap:10px;border:0;background:white;text-align:left;padding:11px;border-radius:8px}.thread:hover,.thread.active{background:#edf5fc}.thread .avatar{width:37px;height:37px}.thread strong{display:block;font-size:12px}.thread small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.messageslayout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px}.chatbox{min-height:450px;overflow:hidden}.chathead{padding:13px 15px;border-bottom:1px solid var(--line);font-weight:700}.chatbody{padding:15px;display:flex;flex-direction:column;gap:10px;background:#fafbfc;min-height:390px}.bubble{max-width:82%;background:#fff;border:1px solid #e5e9ed;border-radius:10px;padding:9px 11px;font-size:12px;align-self:flex-start}.bubble.mine{align-self:flex-end;background:#e8f3fc;border-color:#d4e6f5}.bubble .time{display:block;text-align:right;font-size:9px;color:#97a0aa;margin-top:4px}
+.profiletop{padding:18px}.cover{height:105px;background:linear-gradient(120deg,#a8c3d9,#e4edf4);border-radius:8px;margin-bottom:-25px}.profilemain{display:flex;align-items:end;gap:13px}.profilemain .avatar{width:68px;height:68px;border:4px solid white;font-size:18px}.profilemain h2{margin:0;font-size:18px}.profilemain p{margin:2px 0;color:var(--muted);font-size:11px}.infogrid{display:grid;grid-template-columns:130px 1fr;font-size:12px}.infogrid div{padding:8px 0;border-bottom:1px solid #f0f1f2}.infogrid div:nth-child(odd){color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:9px;padding:15px;margin-bottom:13px}.card h3{margin:0 0 11px;font-size:14px}.match{border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0}.match strong{color:#2e5e87}.status{font-size:10px;color:#39805d;background:#edf7f1;border-radius:20px;padding:3px 7px}.muted{color:var(--muted)}.tiny{font-size:10px}.footer{text-align:center;color:#a0a7af;font-size:10px;padding:20px}
+@media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}}
+@media(max-width:620px){.layout{display:block;margin:12px auto}.sidebar{position:static;display:flex;overflow:auto;margin-bottom:12px}.nav{white-space:nowrap;width:auto;padding:9px}.sectionlabel{display:none}.messageslayout{grid-template-columns:1fr}.threadlist{display:flex;overflow:auto}.thread{min-width:190px}.chatbox{min-height:350px}.chatbody{min-height:290px}}
+</style></head>
+<body>
+<header><div class="logo">с</div><div><div class="brand">Связь</div><div class="tagline">городская социальная сеть</div></div><div class="headright">Североград · декабрь 2026</div></header>
+<div class="layout">
+<aside class="panel sidebar">
+<div class="sectionlabel">МЕНЮ</div>
+<button class="nav active" data-page="feed" onclick="go('feed')"><span>⌂</span>Лента</button>
+<button class="nav" data-page="messages" onclick="go('messages')"><span>✉</span>Сообщения</button>
+<button class="nav" data-page="people" onclick="go('people')"><span>♙</span>Люди</button>
+<button class="nav" data-page="games" onclick="go('games')"><span>◈</span>Игры</button>
+<div class="sectionlabel">ПРОФИЛИ</div>
+<button class="nav" onclick="profile('pavel')"><span>●</span>Павел Соколов</button>
+<button class="nav" onclick="profile('marina')"><span>●</span>Марина Соколова</button>
+<button class="nav" onclick="profile('artem')"><span>●</span>Артём Молчанов</button>
+<button class="nav" onclick="profile('orlov')"><span>●</span>Дмитрий Орлов</button>
+<button class="nav" onclick="profile('elena')"><span>●</span>Елена Соколова</button>
+<button class="nav" onclick="profile('victoria')"><span>●</span>Виктория Головина</button>
+</aside>
+<main id="main"></main>
+<aside class="rightcol">
+<div class="panel rightbox"><h3>Возможно, знакомы</h3>
+<div class="person"><div class="avatar">МС</div><div><b>Марина Соколова</b><small>Североград</small></div></div>
+<div class="person"><div class="avatar">АМ</div><div><b>Артём Молчанов</b><small>IT · удалённая работа</small></div></div>
+<div class="person"><div class="avatar">ДО</div><div><b>Дмитрий Орлов</b><small>Предприниматель</small></div></div>
+</div>
+<div class="panel rightbox"><h3>Информация</h3><div class="tiny muted">Публикации и переписки отображаются в хронологическом порядке. Некоторые профили могут быть закрытыми.</div></div>
+</aside>
+</div>
+<div class="footer">Связь · Демонстрационная игровая социальная сеть · Все профили и сообщения вымышлены</div>
+<script>
+const people={
+pavel:{name:'Павел Николаевич Соколов',short:'Павел Соколов',initial:'ПС',city:'Североград',about:'Менеджер по продажам. Ранее работал в автосервисе, в приёмке автомобилей.',birth:'—',status:'В сети недавно'},
+marina:{name:'Марина Алексеевна Соколова',short:'Марина Соколова',initial:'МС',city:'Североград',about:'Менеджер по продажам. Рассматривает предложение о работе в Барселоне.',birth:'—',status:'Была недавно'},
+artem:{name:'Артём Юрьевич Молчанов',short:'Артём Молчанов',initial:'АМ',city:'Североград',about:'IT-специалист · удалённая работа · Dota 2',birth:'—',status:'Был недавно'},
+orlov:{name:'Дмитрий Павлович Орлов',short:'Дмитрий Орлов',initial:'ДО',city:'Североград',about:'Предприниматель. Совместный бизнес с Павлом Соколовым.',birth:'04.03.1977',status:'Был недавно'},
+elena:{name:'Елена Николаевна Соколова',short:'Елена Соколова',initial:'ЕС',city:'Североград',about:'Бухгалтер в частной компании.',birth:'—',status:'Была недавно'},
+victoria:{name:'Виктория Алексеевна Головина',short:'Виктория Головина',initial:'ВГ',city:'Североград',about:'Бухгалтер. Живёт на ул. Садовой.',birth:'—',status:'Была недавно'}
+};
+const threads={
+orlov:{title:'Павел Соколов и Дмитрий Орлов',msgs:[
+['p','Павел','Ты прекрасно знаешь, что я потерял из-за тебя. И я больше не собираюсь ждать.','16.12.2026 · 18:14'],
+['o','Орлов','Я не отказываюсь от разговора. Но сейчас у компании нет свободных денег.','16.12.2026 · 18:19'],
+['p','Павел','Это не мои проблемы. Ты распоряжался общими деньгами, а отвечать теперь должен я?','16.12.2026 · 18:22'],
+['o','Орлов','Ты сам видел отчёты и подписывал документы. Не надо делать вид, что ты ничего не знал.','16.12.2026 · 18:27'],
+['p','Павел','Я готовлю документы. Если не вернёшь деньги, буду решать вопрос через суд.','17.12.2026 · 09:06'],
+['o','Орлов','Не думай, что только ты один можешь потерять всё из-за этой истории.','17.12.2026 · 09:11'],
+['p','Павел','Это угроза? Тогда тем более поговорим уже не здесь.','17.12.2026 · 09:13']]},
+marina:{title:'Павел Соколов и Марина Соколова',msgs:[
+['p','Павел','Нам нужно нормально поговорить о разводе. Ты опять не отвечаешь.','15.12.2026 · 20:04'],
+['m','Марина','Я уже всё сказала. Я хочу закончить это спокойно.','15.12.2026 · 20:12'],
+['p','Павел','Ты думаешь, можешь просто забрать свои вещи и уехать? У нас ещё не решён вопрос с квартирой.','15.12.2026 · 20:14'],
+['m','Марина','Я предложила обсудить имущество через юристов. Не нужно затягивать всё специально.','15.12.2026 · 20:19'],
+['p','Павел','Пока не договоримся, никаких быстрых решений не будет.','15.12.2026 · 20:22'],
+['m','Марина','У меня есть предложение о работе. Я не собираюсь откладывать свою жизнь из-за твоего упрямства.','16.12.2026 · 08:31'],
+['p','Павел','Ты ещё пожалеешь, что так со мной поступила.','16.12.2026 · 08:36']]},
+artem:{title:'Павел Соколов и Артём Молчанов',msgs:[
+['p','Павел','Не лезь в наши семейные дела. Это касается только меня и Марины.','12.12.2026 · 19:42'],
+['a','Артём','Тогда перестаньте ей названивать и давить на неё.','12.12.2026 · 19:48'],
+['p','Павел','Ты разрушил семью, а теперь будешь мне указывать?','12.12.2026 · 19:51'],
+['a','Артём','Я не собираюсь с вами ругаться. Просто оставьте Марину в покое.','12.12.2026 · 19:56']]},
+elena:{title:'Павел Соколов и Елена Соколова',msgs:[
+['e','Елена','Паша, прошло уже достаточно времени. Ты обещал перечислить мою половину маминых денег.','02.12.2026 · 10:17'],
+['p','Павел','Я помню. Сейчас сложная ситуация, дай мне немного времени.','02.12.2026 · 10:23'],
+['e','Елена','Ты говорил то же самое летом. Эти деньги по соглашению должны были быть у меня ещё давно.','02.12.2026 · 10:29'],
+['p','Павел','Я не отказываюсь, просто пока не могу.','02.12.2026 · 10:34'],
+['e','Елена','Если до конца месяца ничего не изменится, я обращусь к юристу. Я больше не собираюсь ждать.','03.12.2026 · 08:41']]},
+victoria:{title:'Павел Соколов и Виктория Головина',msgs:[
+['v','Виктория','Павел, снова громкая музыка после одиннадцати. Пожалуйста, сделайте потише.','02.12.2026 · 23:18'],
+['p','Павел','У нас гости. Не надо каждый раз устраивать скандал.','02.12.2026 · 23:22'],
+['v','Виктория','Я уже несколько раз просила вас соблюдать тишину. Завтра снова обращусь в полицию.','02.12.2026 · 23:25'],
+['p','Павел','Делайте что хотите.','02.12.2026 · 23:27']]},
+marinaartem:{title:'Марина Соколова и Артём Молчанов',msgs:[
+['a','Артём','Я уже не могу смотреть, как он с тобой обращается.','16.12.2026 · 21:03'],
+['m','Марина','Пожалуйста, не надо. Скоро всё закончится.','16.12.2026 · 21:07'],
+['a','Артём','Он специально тянет время. Ему просто нравится портить тебе жизнь.','16.12.2026 · 21:09'],
+['m','Марина','Я сама разберусь с разводом.','16.12.2026 · 21:12'],
+['a','Артём','Если он ещё раз попробует тебе помешать, я с ним сам разберусь.','16.12.2026 · 21:14']]},
+phone:{title:'+7 903 651-24-77',msgs:[
+['p','Павел','Вы наконец решили ответить. Я ведь просил не затягивать.','08.12.2026 · 11:16'],
+['x','+7 903 651-24-77','Я уже перевёл вам деньги. Мы договорились, что на этом всё закончится.','08.12.2026 · 11:22'],
+['p','Павел','Той суммы хватило, чтобы понять, что вы настроены серьёзно. Но вопрос не закрыт.','08.12.2026 · 11:27'],
+['x','+7 903 651-24-77','Не пишите мне больше. Я не хочу, чтобы об этом узнали другие.','10.12.2026 · 19:04'],
+['p','Павел','Тогда не заставляйте меня повторять. У меня остались документы из сервиса, и я помню, что увидел позже.','10.12.2026 · 19:09'],
+['x','+7 903 651-24-77','Сколько на этот раз?','12.12.2026 · 08:51'],
+['p','Павел','Теперь сумма другая. Переведите до конца недели — и я подумаю, что делать дальше.','12.12.2026 · 08:56'],
+['x','+7 903 651-24-77','Вы обещали, что после прошлого перевода больше не будете требовать денег.','15.12.2026 · 22:31'],
+['p','Павел','Я ничего не обещал. Вы сами понимаете, что будет, если эта история выйдет наружу.','15.12.2026 · 22:36'],
+['x','+7 903 651-24-77','Я заплачу. Только прекратите мне угрожать.','17.12.2026 · 18:42']]}
+};
+function avatar(id){return `<div class="avatar">${people[id].initial}</div>`}
+function go(page){document.querySelectorAll('.nav[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let m=document.getElementById('main');if(page==='feed')m.innerHTML=feed();if(page==='messages')m.innerHTML=messages();if(page==='people')m.innerHTML=peoplePage();if(page==='games')m.innerHTML=games();window.scrollTo(0,0)}
+function feed(){return `<div class="pagehead"><h1>Лента новостей</h1><p>Публикации пользователей и обновления друзей</p></div>
+<div class="post"><div class="posthead">${avatar('orlov')}<div><div class="who">Дмитрий Орлов</div><div class="when">18 декабря 2026 · 20:46</div></div></div><p>Сегодня был непростой день. Иногда приходится принимать решения, которые совсем не радуют. Надеюсь, дальше будет полегче.</p><!-- ФОТО ДЛЯ ПУБЛИКАЦИИ ОРЛОВА: загрузите файл в images/orlov-event.jpg и замените этот блок на: <img class="postimage" src="images/orlov-event.jpg" alt="Дмитрий Орлов на деловом мероприятии"> -->
+<div class="postimage">МЕСТО ДЛЯ ФОТОГРАФИИ
+<small>Деловое мероприятие · часы на стене показывают 19:12</small><br><small>Файл: images/orlov-event.jpg</small></div><div class="postfoot"><span>♡ 8 отметок</span><span>2 комментария</span></div></div>
+<div class="post"><div class="posthead">${avatar('artem')}<div><div class="who">Артём Молчанов</div><div class="when">18 декабря 2026 · 17:58</div></div></div><p>Сегодня вечерняя катка с ребятами. Надеюсь, без долгих пауз и технических проблем.</p><div class="postfoot"><span>♡ 12 отметок</span><span>4 комментария</span></div></div>
+<div class="post"><div class="posthead">${avatar('marina')}<div><div class="who">Марина Соколова</div><div class="when">16 декабря 2026 · 12:20</div></div></div><p>Иногда перемены пугают, но ещё страшнее — годами откладывать то, чего действительно хочешь.</p><div class="postfoot"><span>♡ 21 отметка</span><span>5 комментариев</span></div></div>
+<div class="post"><div class="posthead">${avatar('pavel')}<div><div class="who">Павел Соколов</div><div class="when">14 декабря 2026 · 09:10</div></div></div><p>Пора перестать верить обещаниям. Некоторые люди вспоминают об ответственности только тогда, когда уже поздно.</p><div class="postfoot"><span>♡ 3 отметки</span><span>1 комментарий</span></div></div>
+<div class="post"><div class="posthead">${avatar('elena')}<div><div class="who">Елена Соколова</div><div class="when">10 декабря 2026 · 18:05</div></div></div><p>Наконец-то выбралась на выходные из города. Иногда нужно просто сменить обстановку.</p><div class="postfoot"><span>♡ 15 отметок</span><span>3 комментария</span></div></div>`}
+function messages(){return `<div class="pagehead"><h1>Сообщения</h1><p>Личные переписки пользователей</p></div><div class="messageslayout"><div class="panel threadlist">${Object.keys(threads).map((k,i)=>`<button class="thread ${i===0?'active':''}" onclick="openThread('${k}',this)">${avatar(k==='orlov'?'orlov':k==='marina'?'marina':k==='artem'?'artem':k==='elena'?'elena':k==='victoria'?'victoria':k==='phone'?'pavel':'marina')}<div><strong>${threads[k].title}</strong><small>${threads[k].msgs.at(-1)[3]}</small></div></button>`).join('')}</div><div class="chatbox" id="chat"><div class="chathead">${threads.orlov.title}</div><div class="chatbody">${renderMsgs(threads.orlov)}</div></div></div>`}
+function renderMsgs(t){return t.msgs.map(x=>`<div class="bubble ${x[0]==='p'?'mine':''}"><b>${x[1]}</b><br>${x[2]}<span class="time">${x[3]}</span></div>`).join('')}
+function openThread(k,el){document.querySelectorAll('.thread').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('chat').innerHTML=`<div class="chathead">${threads[k].title}</div><div class="chatbody">${renderMsgs(threads[k])}</div>`}
+function peoplePage(){return `<div class="pagehead"><h1>Люди</h1><p>Пользователи социальной сети</p></div><input class="search" placeholder="Поиск по имени" oninput="filterPeople(this.value)"><div id="peoplelist">${Object.keys(people).map(k=>`<div class="post personrow" data-name="${people[k].name.toLowerCase()}" style="display:flex;align-items:center;gap:12px">${avatar(k)}<div><b>${people[k].name}</b><div class="muted tiny">${people[k].about}</div></div><button style="margin-left:auto;border:0;background:var(--blue2);color:#245b8b;padding:7px 10px;border-radius:6px" onclick="profile('${k}')">Профиль</button></div>`).join('')}</div>`}
+function filterPeople(q){document.querySelectorAll('.personrow').forEach(x=>x.style.display=x.dataset.name.includes(q.toLowerCase())?'flex':'none')}
+function profile(k){let p=people[k];document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));document.getElementById('main').innerHTML=`<div class="pagehead"><h1>Профиль пользователя</h1><p>Открытая информация</p></div><div class="profilecard"><div class="profiletop"><!-- ОБЛОЖКА ПРОФИЛЯ: можно заменить на <img class="cover" src="images/ИМЯ-cover.jpg" alt="Обложка профиля"> -->
+<div class="cover" title="Место для обложки профиля"></div><div class="profilemain">${avatar(k)}<div class="avatar-photo-slot">Место<br>для фото</div><div><h2>${p.name}</h2><p>${p.city} · ${p.status}</p></div></div></div><div style="padding:0 18px 18px"><h3 style="font-size:14px">Информация</h3><div class="infogrid"><div>Имя</div><div>${p.name}</div><div>Город</div><div>${p.city}</div><div>О себе</div><div>${p.about}</div><div>Дата рождения</div><div>${p.birth}</div></div></div></div>${profilePosts(k)}`}
+function profilePosts(k){let entries={pavel:'Публикаций немного. Последняя запись: «Пора перестать верить обещаниям».',marina:'Публикация о переменах и новых планах.',artem:'Публикация о вечерней игре с друзьями.',orlov:'Публикация с делового мероприятия 18 декабря.',elena:'Публикация о поездке за город.',victoria:'Пользователь ограничил просмотр публикаций.'};return `<div class="card"><h3>Публикации</h3><p class="muted">${entries[k]}</p></div>`}
+function games(){return `<div class="pagehead"><h1>Игры</h1><p>Игровая активность пользователей</p></div><div class="card"><div class="posthead">${avatar('artem')}<div><b>Артём Молчанов</b><div class="when">История матчей · Dota 2</div></div></div><div class="match"><div><strong>Матч #84729163</strong> <span class="status">Победа</span></div><p class="tiny muted">18 декабря 2026 · начало 18:24 · завершение 19:16</p><p><b>Игрок:</b> M0lchanov_Artem</p><p><b>Результат:</b> победа команды · продолжительность 52 минуты</p><p><b>Участники:</b> M0lchanov_Artem, FrostByte, k1rill, N0va, Sova_77</p></div><div class="match"><b>Комментарии к матчу</b><p class="tiny">FrostByte · 19:18 — «Хорошая катка, завтра повторим».</p><p class="tiny">M0lchanov_Artem · 19:20 — «Да, только без такого камбэка в конце».</p><p class="tiny">k1rill · 19:23 — «Артём, ты сегодня в голосе почти всю игру был, красавчик».</p></div><div class="muted tiny">История матчей подтверждает активность аккаунта. Сама по себе запись не устанавливает, кто физически находился за компьютером.</div></div>`}
+go('feed');
+</script>
+</body></html>
